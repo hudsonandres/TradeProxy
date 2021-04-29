@@ -3,6 +3,8 @@ package de.codingair.tradesystem.proxy.core.utils;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Stream;
 
 public class TradeGroup {
     private final Set<Server<?>> servers;
@@ -17,6 +19,10 @@ public class TradeGroup {
 
     public Set<Server<?>> getServers() {
         return servers;
+    }
+
+    public Stream<Player> getAllPlayers() {
+        return getServers().stream().flatMap((Function<Server<?>, Stream<Player>>) Server::getOnlinePlayers);
     }
 
     public boolean isInGroup(Server<?> server) {

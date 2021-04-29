@@ -2,6 +2,7 @@ package de.codingair.tradesystem.proxy.velocity.api;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import de.codingair.codingapi.tools.time.Timer;
 import de.codingair.packetmanagement.utils.Proxy;
 import org.jetbrains.annotations.NotNull;
 
@@ -18,6 +19,10 @@ public abstract class VelocityPlugin implements Proxy {
         JsonObject json = new Gson().fromJson(new InputStreamReader(getResourceAsStream("velocity-plugin.json")), JsonObject.class);
         this.name = json.get("name").getAsString();
         this.version = json.get("version").getAsString();
+    }
+
+    protected void log(String message) {
+        System.out.println(message);
     }
 
     public @NotNull File getDataFolder() {
@@ -38,5 +43,18 @@ public abstract class VelocityPlugin implements Proxy {
 
     public @NotNull String getVersion() {
         return this.version;
+    }
+
+    protected void printConsoleInfo(String info, Runnable runnable) {
+        Timer timer = new Timer();
+        timer.start();
+
+        log(" ");
+        log(info);
+
+        runnable.run();
+
+        log("> Finished (took " + timer.result() + ")");
+        log(" ");
     }
 }

@@ -11,7 +11,6 @@ import com.velocitypowered.api.proxy.messages.ChannelIdentifier;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import de.codingair.codingapi.tools.io.JSON.JSON;
 import de.codingair.codingapi.tools.io.lib.JSONArray;
-import de.codingair.codingapi.tools.time.Timer;
 import de.codingair.tradesystem.proxy.core.utils.Server;
 import de.codingair.tradesystem.proxy.core.utils.TradeGroup;
 import de.codingair.tradesystem.proxy.core.utils.TradePlugin;
@@ -20,38 +19,30 @@ import de.codingair.tradesystem.proxy.velocity.api.VelocityPlugin;
 import de.codingair.tradesystem.proxy.velocity.api.files.ConfigFile;
 import de.codingair.tradesystem.proxy.velocity.api.files.Configuration;
 import de.codingair.tradesystem.proxy.velocity.api.files.FileManager;
+import de.codingair.tradesystem.proxy.velocity.commands.CProxyTradeSystem;
 import de.codingair.tradesystem.proxy.velocity.listeners.PlayerHandler;
 import de.codingair.tradesystem.proxy.velocity.utils.VelocityHandler;
 import de.codingair.tradesystem.proxy.velocity.utils.VelocityPlayer;
 import de.codingair.tradesystem.proxy.velocity.utils.VelocityServer;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
-import java.util.logging.Logger;
+import java.util.*;
+import java.util.stream.Stream;
 
 public class TradeSystem extends VelocityPlugin implements TradePlugin {
     private static TradeSystem instance;
     private final ProxyServer proxy;
-    private final Logger logger;
     private final VelocityHandler handler;
     private final Set<TradeGroup> groups = new HashSet<>();
     private final FileManager fileManager = new FileManager(this);
 
     @Inject
-    public TradeSystem(ProxyServer proxy, Logger logger) {
+    public TradeSystem(ProxyServer proxy) {
         instance = this;
         loadPluginJson();
 
         this.proxy = proxy;
-        this.logger = logger;
         this.handler = new VelocityHandler(this);
-    }
-
-    public static void log(String message) {
-        System.out.println(message);
     }
 
     public static ProxyServer proxy() {
@@ -68,6 +59,7 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
             TradeProxy.setPlugin(this);
             this.handler.onEnable();
             registerListeners();
+            registerCommands();
             loadGroups();
         });
     }
@@ -77,24 +69,19 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
         printConsoleInfo("Disabling TradeSystem v" + getVersion(), this.handler::onDisable);
     }
 
-    private void printConsoleInfo(String info, Runnable runnable) {
-        Timer timer = new Timer();
-        timer.start();
-
-        log(" ");
-        log(info);
-
-        runnable.run();
-
-        log("> Finished (took " + timer.result() + ")");
-        log(" ");
-    }
-
     private void registerListeners() {
         proxy.getEventManager().register(this, new PlayerHandler());
     }
 
-    private void loadGroups() {
+    private void registerCommands() {
+        proxy.getCommandManager().register(proxy.getCommandManager()
+                        .metaBuilder("proxytradesystem")
+                        .aliases("pts")
+                        .build(),
+                new CProxyTradeSystem());
+    }
+
+    public void loadGroups() {
         this.groups.clear();
 
         ConfigFile config = this.fileManager.getFile("Config", "/", "proxy/");
@@ -104,9 +91,8 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
         Set<RegisteredServer> grouped = new HashSet<>();
 
         for (Object o : list) {
-            if (o instanceof JSON) {
-                JSON json = (JSON) o;
-
+            if (o instanceof Map) {
+                JSON json = new JSON((Map<?, ?>) o);
                 JSONArray servers = json.getList("Servers");
 
                 TradeGroup group = new TradeGroup();
@@ -164,5 +150,15 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
     public TradeGroup getGroup(String inviter) {
         Optional<Player> opt = proxy.getPlayer(inviter);
         return opt.map(player -> getGroup(new VelocityPlayer(player))).orElse(null);
+    }
+
+    @Override
+    public Stream<TradeGroup> getGroups() {
+        return this.groups.stream();
+    }
+
+    @Override
+    public Stream<Server<?>> getAllServers() {
+        return proxy.getAllServers().stream().map(VelocityServer::new);
     }
 }
