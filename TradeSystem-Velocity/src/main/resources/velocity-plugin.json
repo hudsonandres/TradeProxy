@@ -1,0 +1,9 @@
+{
+  "id": "tradesystem",
+  "name": "TradeSystem",
+  "version": "${project.version}",
+  "authors": [
+    "CodingAir"
+  ],
+  "main": "de.codingair.tradesystem.proxy.velocity.TradeSystem"
+}

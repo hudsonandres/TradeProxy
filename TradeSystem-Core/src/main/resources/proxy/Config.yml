@@ -1,0 +1,8 @@
+TradeSystem:
+  Trade_Groups:
+    - Servers:
+        - "First server in group 1"
+        - "Second server in group 1"
+    - Servers:
+        - "First server in group 2"
+        - "Second server in group 2"

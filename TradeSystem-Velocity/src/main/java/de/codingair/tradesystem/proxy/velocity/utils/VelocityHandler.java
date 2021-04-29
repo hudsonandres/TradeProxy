@@ -1,0 +1,56 @@
+package de.codingair.tradesystem.proxy.velocity.utils;
+
+import com.velocitypowered.api.event.Subscribe;
+import com.velocitypowered.api.event.connection.PluginMessageEvent;
+import com.velocitypowered.api.proxy.ServerConnection;
+import com.velocitypowered.api.proxy.messages.ChannelIdentifier;
+import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
+import de.codingair.packetmanagement.utils.Direction;
+import de.codingair.tradesystem.proxy.velocity.TradeSystem;
+import de.codingair.tradesystem.proxy.core.utils.ProxyDataHandler;
+
+public class VelocityHandler extends ProxyDataHandler<ChannelIdentifier> {
+    private final ChannelIdentifier identifierProxy;
+    private final ChannelIdentifier identifierBackend;
+
+    public VelocityHandler(TradeSystem plugin) {
+        super(plugin);
+
+        String namespace = plugin.getName().toLowerCase();
+        identifierProxy = MinecraftChannelIdentifier.create(namespace, "proxy");
+        identifierBackend = MinecraftChannelIdentifier.create(namespace, "backend");
+    }
+
+    @Override
+    public ChannelIdentifier getBackendChannel() {
+        return identifierBackend;
+    }
+
+    @Override
+    public ChannelIdentifier getProxyChannel() {
+        return identifierProxy;
+    }
+
+    public void onEnable() {
+        TradeSystem.proxy().getEventManager().register(TradeSystem.getInstance(), this);
+        TradeSystem.proxy().getChannelRegistrar().register(identifierProxy, identifierBackend);
+    }
+
+    public void onDisable() {
+        TradeSystem.proxy().getEventManager().unregisterListener(TradeSystem.getInstance(), this);
+        TradeSystem.proxy().getChannelRegistrar().unregister(identifierProxy, identifierBackend);
+    }
+
+    @Subscribe
+    public void onPluginMessage(PluginMessageEvent e) {
+        if (e.getIdentifier().equals(getProxyChannel())) {
+            receive(e.getData(), new VelocityServer(((ServerConnection) e.getSource()).getServer()), Direction.DOWN);
+
+            //cancel here to avoid sending these packets to clients
+            e.setResult(PluginMessageEvent.ForwardResult.handled());
+        } else if (e.getIdentifier().equals(getBackendChannel())) {
+            //disallow hack clients from sending own packets through this channel
+            e.setResult(PluginMessageEvent.ForwardResult.handled());
+        }
+    }
+}
