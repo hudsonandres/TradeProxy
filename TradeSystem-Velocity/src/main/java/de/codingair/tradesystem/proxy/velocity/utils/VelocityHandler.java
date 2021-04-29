@@ -6,8 +6,8 @@ import com.velocitypowered.api.proxy.ServerConnection;
 import com.velocitypowered.api.proxy.messages.ChannelIdentifier;
 import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import de.codingair.packetmanagement.utils.Direction;
-import de.codingair.tradesystem.proxy.velocity.TradeSystem;
 import de.codingair.tradesystem.proxy.core.utils.ProxyDataHandler;
+import de.codingair.tradesystem.proxy.velocity.TradeSystem;
 
 public class VelocityHandler extends ProxyDataHandler<ChannelIdentifier> {
     private final ChannelIdentifier identifierProxy;

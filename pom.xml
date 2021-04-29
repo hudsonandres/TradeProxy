@@ -11,7 +11,7 @@
 
     <modules>
         <module>TradeSystem-Bundle</module>
-        <module>TradeSystem-Proxy</module>
+        <module>TradeSystem-Core</module>
         <module>TradeSystem-Velocity</module>
     </modules>
 
@@ -30,7 +30,7 @@
     </repositories>
 
     <build>
-        <finalName>TradeSystem_v${project.version}</finalName>
+        <finalName>TradeSystem-Proxy_v${project.version}</finalName>
 
         <resources>
             <resource>
@@ -78,6 +78,11 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>TradeSystem-Packets</artifactId>
+                <version>${project.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.github.CodingAir</groupId>
                 <artifactId>CodingAPI</artifactId>

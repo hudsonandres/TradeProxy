@@ -3,7 +3,7 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>TradeSystem</artifactId>
+        <artifactId>TradeSystem-Proxy</artifactId>
         <groupId>de.codingair</groupId>
         <version>1.2.2_Hotfix-3</version>
     </parent>
@@ -17,7 +17,7 @@
     </properties>
 
     <build>
-        <finalName>WarpSystem_v${project.version}</finalName>
+        <finalName>TradeSystem-Proxy_v${project.version}</finalName>
 
         <plugins>
             <plugin>
@@ -71,9 +71,13 @@
             <scope>compile</scope>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>TradeSystem-Spigot</artifactId>
-            <version>${project.version}</version>
+            <groupId>com.github.CodingAir</groupId>
+            <artifactId>CodingAPI</artifactId>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.CodingAir</groupId>
+            <artifactId>PacketManagement</artifactId>
             <scope>compile</scope>
         </dependency>
     </dependencies>
