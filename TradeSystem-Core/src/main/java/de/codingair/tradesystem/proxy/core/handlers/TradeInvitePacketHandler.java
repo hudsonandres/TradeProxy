@@ -16,8 +16,6 @@ import java.util.concurrent.CompletableFuture;
 public class TradeInvitePacketHandler implements ResponsiblePacketHandler<TradeInvitePacket, TradeInvitePacket.ResultPacket> {
     @Override
     public @NotNull CompletableFuture<TradeInvitePacket.ResultPacket> response(@NotNull TradeInvitePacket packet, @NotNull Proxy proxy, @Nullable Object connection, @NotNull Direction direction) {
-        System.out.println("TradeInvitePacketHandler");
-
         String player = packet.getRecipient();
         Server<?> s = TradeProxy.getPlugin().getServerByPlayer(player);
 
@@ -34,7 +32,6 @@ public class TradeInvitePacketHandler implements ResponsiblePacketHandler<TradeI
             }
 
             //forward
-            System.out.println("forwarding");
             return TradeProxy.getDataHandler().send(packet, s, Direction.DOWN);
         }
     }
