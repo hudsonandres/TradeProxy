@@ -75,8 +75,8 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
 
     private void registerCommands() {
         proxy.getCommandManager().register(proxy.getCommandManager()
-                        .metaBuilder("proxytradesystem")
-                        .aliases("pts")
+                        .metaBuilder("tradesystemproxy")
+                        .aliases("tsp")
                         .build(),
                 new CProxyTradeSystem());
     }

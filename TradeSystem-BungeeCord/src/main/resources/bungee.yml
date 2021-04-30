@@ -1,0 +1,5 @@
+name: TradeSystem
+author: CodingAir
+version: "${project.version}"
+description: TradeSystem
+main: de.codingair.tradesystem.proxy.bungeecord.TradeSystem

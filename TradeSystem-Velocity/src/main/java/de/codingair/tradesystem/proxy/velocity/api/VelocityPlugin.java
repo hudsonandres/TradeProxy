@@ -21,10 +21,6 @@ public abstract class VelocityPlugin implements Proxy {
         this.version = json.get("version").getAsString();
     }
 
-    protected void log(String message) {
-        System.out.println(message);
-    }
-
     public @NotNull File getDataFolder() {
         return new File("./plugins/" + getName() + "/");
     }
@@ -43,18 +39,5 @@ public abstract class VelocityPlugin implements Proxy {
 
     public @NotNull String getVersion() {
         return this.version;
-    }
-
-    protected void printConsoleInfo(String info, Runnable runnable) {
-        Timer timer = new Timer();
-        timer.start();
-
-        log(" ");
-        log(info);
-
-        runnable.run();
-
-        log("> Finished (took " + timer.result() + ")");
-        log(" ");
     }
 }

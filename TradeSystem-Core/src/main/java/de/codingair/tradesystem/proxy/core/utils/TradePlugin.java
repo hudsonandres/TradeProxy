@@ -1,5 +1,6 @@
 package de.codingair.tradesystem.proxy.core.utils;
 
+import de.codingair.codingapi.tools.time.Timer;
 import de.codingair.packetmanagement.DataHandler;
 import org.jetbrains.annotations.NotNull;
 
@@ -22,4 +23,21 @@ public interface TradePlugin {
     Stream<TradeGroup> getGroups();
 
     Stream<Server<?>> getAllServers();
+
+    default void log(String message) {
+        System.out.println(message);
+    }
+
+    default void printConsoleInfo(String info, Runnable runnable) {
+        Timer timer = new Timer();
+        timer.start();
+
+        log(" ");
+        log(info);
+
+        runnable.run();
+
+        log("> Finished (took " + timer.result() + ")");
+        log(" ");
+    }
 }
