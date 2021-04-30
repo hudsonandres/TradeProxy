@@ -10,37 +10,30 @@ import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
 
 public class BungeeHandler extends ProxyDataHandler<String> implements Listener {
-    private final String identifierProxy;
-    private final String identifierBackend;
-
     public BungeeHandler(TradeSystem plugin) {
         super(plugin);
-
-        String namespace = plugin.getDescription().getName().toLowerCase();
-        identifierProxy = namespace + ":proxy";
-        identifierBackend = namespace + ":backend";
     }
 
     @Override
     public String getBackendChannel() {
-        return identifierBackend;
+        return channelBackend;
     }
 
     @Override
     public String getProxyChannel() {
-        return identifierProxy;
+        return channelProxy;
     }
 
     public void onEnable() {
         ProxyServer.getInstance().getPluginManager().registerListener(TradeSystem.getInstance(), this);
-        ProxyServer.getInstance().registerChannel(this.identifierBackend);
-        ProxyServer.getInstance().registerChannel(this.identifierProxy);
+        ProxyServer.getInstance().registerChannel(getBackendChannel());
+        ProxyServer.getInstance().registerChannel(getProxyChannel());
     }
 
     public void onDisable() {
         ProxyServer.getInstance().getPluginManager().unregisterListener(this);
-        ProxyServer.getInstance().unregisterChannel(this.identifierBackend);
-        ProxyServer.getInstance().unregisterChannel(this.identifierProxy);
+        ProxyServer.getInstance().unregisterChannel(getBackendChannel());
+        ProxyServer.getInstance().unregisterChannel(getProxyChannel());
     }
 
     @EventHandler

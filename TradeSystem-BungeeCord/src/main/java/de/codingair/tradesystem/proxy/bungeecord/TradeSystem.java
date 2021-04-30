@@ -17,7 +17,10 @@ import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.config.Configuration;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 
 public class TradeSystem extends Plugin implements TradePlugin, Proxy {
@@ -26,12 +29,12 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
     private final FileManager fileManager = new FileManager(this);
     private final BungeeHandler bungeeHandler;
 
-    public static TradeSystem getInstance() {
-        return instance;
-    }
-
     public TradeSystem() {
         this.bungeeHandler = new BungeeHandler(this);
+    }
+
+    public static TradeSystem getInstance() {
+        return instance;
     }
 
     @Override
@@ -96,7 +99,9 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
 
     @Override
     public Server<?> getServerByPlayer(String player) {
-        return null;
+        ProxiedPlayer p = getProxy().getPlayer(player);
+        if (p == null) return null;
+        return new BungeeServer(p.getServer().getInfo());
     }
 
     @Override
@@ -106,7 +111,7 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
     }
 
     @Override
-    public TradeGroup getGroup(de.codingair.tradesystem.proxy.core.utils.Player player) {
+    public TradeGroup getGroup(Player player) {
         Server<?> server = player.getServer();
         if (server == null) return null;
         return getGroup(server);

@@ -22,7 +22,7 @@ public class PlayerHandler extends PlayerListener implements Listener {
 
     @EventHandler
     public void onJoin(ServerConnectedEvent e) {
-        super.onJoin(new BungeePlayer(e.getPlayer()), new BungeeServer(e.getPlayer().getServer().getInfo()));
+        super.onJoin(new BungeePlayer(e.getPlayer()), new BungeeServer(e.getServer().getInfo()));
     }
 
     @EventHandler
