@@ -1,4 +1,7 @@
 TradeSystem:
+  # Means that (if set to true) a group will be created for all unlisted servers.
+  # If you just want to allow trading on a few servers, simply set this option to false.
+  Merge_unlisted: true
   Trade_Groups:
     - Servers:
         - "First server in group 1"

@@ -63,7 +63,7 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
             registerListeners();
             registerCommands();
 
-            this.config = this.fileManager.getFile("Config", "/", "proxy/");
+            this.config = this.fileManager.getFile("Config", "/", "proxy/", false);
             loadGroups();
         });
     }
@@ -119,9 +119,11 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
             }
         }
 
-        TradeGroup group = new TradeGroup();
-        proxy.getAllServers().stream().filter(r -> !grouped.contains(r)).forEach(r -> group.getServers().add(new VelocityServer(r)));
-        this.groups.add(group);
+        if (c.getBoolean("TradeSystem.Merge_unlisted", true)) {
+            TradeGroup group = new TradeGroup();
+            proxy.getAllServers().stream().filter(r -> !grouped.contains(r)).forEach(r -> group.getServers().add(new VelocityServer(r)));
+            this.groups.add(group);
+        }
     }
 
     @Override
@@ -154,7 +156,7 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
             if (group.isInGroup(server)) return group;
         }
 
-        throw new IllegalStateException("There is no group for server " + server.getName() + ".");
+        return TradeGroup.singleton(server);
     }
 
     @Override

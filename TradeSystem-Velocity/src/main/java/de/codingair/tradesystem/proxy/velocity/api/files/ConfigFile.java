@@ -21,14 +21,20 @@ public class ConfigFile {
     private final String path;
     private final String srcPath;
     private final VelocityPlugin plugin;
+    private final boolean savable;
     private YAMLConfigurationLoader loader;
     private ConfigurationNode config;
 
     public ConfigFile(String name, String path, String srcPath, VelocityPlugin plugin) {
+        this(name, path, srcPath, plugin, true);
+    }
+
+    public ConfigFile(String name, String path, String srcPath, VelocityPlugin plugin, boolean savable) {
         this.name = name;
         this.path = path;
         this.srcPath = srcPath == null ? "" : srcPath;
         this.plugin = plugin;
+        this.savable = savable;
 
         try {
             this.load();
@@ -84,7 +90,7 @@ public class ConfigFile {
                     .setURL(in)
                     .setFlowStyle(DumperOptions.FlowStyle.BLOCK)
                     .setIndent(2)
-                    .setHeaderMode(HeaderMode.PRESERVE)
+                    .setHeaderMode(HeaderMode.PRESET)
                     .build();
             config = loader.load();
         } else config = YAMLConfigurationLoader.builder().build().createEmptyNode();
@@ -93,7 +99,7 @@ public class ConfigFile {
                 .setFile(file)
                 .setFlowStyle(DumperOptions.FlowStyle.BLOCK)
                 .setIndent(2)
-                .setHeaderMode(HeaderMode.PRESERVE)
+                .setHeaderMode(HeaderMode.PRESET)
                 .build();
 
         this.config = loader.load();
@@ -119,6 +125,7 @@ public class ConfigFile {
     }
 
     public void save() {
+        if (!savable) return;
         try {
             this.loader.save(this.config);
         } catch (IOException e) {

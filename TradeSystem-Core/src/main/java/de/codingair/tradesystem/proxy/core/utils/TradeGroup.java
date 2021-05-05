@@ -18,6 +18,12 @@ public class TradeGroup {
         this.servers = servers;
     }
 
+    public static TradeGroup singleton(Server<?> server) {
+        return new TradeGroup(new HashSet<Server<?>>() {{
+            add(server);
+        }});
+    }
+
     public Set<Server<?>> getServers() {
         return servers;
     }

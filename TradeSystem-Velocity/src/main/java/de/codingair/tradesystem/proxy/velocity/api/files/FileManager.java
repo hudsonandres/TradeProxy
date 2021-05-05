@@ -27,10 +27,14 @@ public class FileManager {
     }
 
     public ConfigFile getFile(String name, String path, String srcPath) {
+        return getFile(name, path, srcPath, true);
+    }
+
+    public ConfigFile getFile(String name, String path, String srcPath, boolean savable) {
         ConfigFile file = configs.get(key(name));
         if (file != null) return file;
 
-        file = new ConfigFile(name, path, srcPath, plugin);
+        file = new ConfigFile(name, path, srcPath, plugin, savable);
         this.configs.put(key(name), file);
         return file;
     }

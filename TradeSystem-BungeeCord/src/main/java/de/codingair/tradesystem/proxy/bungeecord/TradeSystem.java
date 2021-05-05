@@ -102,9 +102,11 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
             }
         }
 
-        TradeGroup group = new TradeGroup();
-        getProxy().getServers().values().stream().filter(r -> !grouped.contains(r)).forEach(s -> group.getServers().add(new BungeeServer(s)));
-        this.groups.add(group);
+        if (c.getBoolean("TradeSystem.Merge_unlisted", true)) {
+            TradeGroup group = new TradeGroup();
+            getProxy().getServers().values().stream().filter(r -> !grouped.contains(r)).forEach(s -> group.getServers().add(new BungeeServer(s)));
+            this.groups.add(group);
+        }
     }
 
     @Override
@@ -133,7 +135,7 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
             if (group.isInGroup(server)) return group;
         }
 
-        throw new IllegalStateException("There is no group for server " + server.getName() + ".");
+        return TradeGroup.singleton(server);
     }
 
     @Override
