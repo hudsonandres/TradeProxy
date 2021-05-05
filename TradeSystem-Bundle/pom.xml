@@ -17,7 +17,7 @@
     </properties>
 
     <build>
-        <finalName>TradeSystem-Proxy_v${project.version}</finalName>
+        <finalName>TradeProxy_v${project.version}</finalName>
 
         <plugins>
             <plugin>
