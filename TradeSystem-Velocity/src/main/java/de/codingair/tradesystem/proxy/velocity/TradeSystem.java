@@ -26,6 +26,7 @@ import de.codingair.tradesystem.proxy.velocity.utils.VelocityPlayer;
 import de.codingair.tradesystem.proxy.velocity.utils.VelocityServer;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
 import java.util.*;
 import java.util.stream.Stream;
 
@@ -35,6 +36,7 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
     private final VelocityHandler handler;
     private final Set<TradeGroup> groups = new HashSet<>();
     private final FileManager fileManager = new FileManager(this);
+    private ConfigFile config;
 
     @Inject
     public TradeSystem(ProxyServer proxy) {
@@ -60,6 +62,8 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
             this.handler.onEnable();
             registerListeners();
             registerCommands();
+
+            this.config = this.fileManager.getFile("Config", "/", "proxy/");
             loadGroups();
         });
     }
@@ -84,8 +88,15 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
     public void loadGroups() {
         this.groups.clear();
 
-        ConfigFile config = this.fileManager.getFile("Config", "/", "proxy/");
-        Configuration c = config.getSimpleConfig();
+        try {
+            //reload data
+            this.config.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+
+        Configuration c = this.config.getSimpleConfig();
 
         List<?> list = c.getList("TradeSystem.Trade_Groups");
         Set<RegisteredServer> grouped = new HashSet<>();

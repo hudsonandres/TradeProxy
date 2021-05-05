@@ -1,5 +1,6 @@
 package de.codingair.tradesystem.proxy.core.utils;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -40,5 +41,12 @@ public class TradeGroup {
     @Override
     public int hashCode() {
         return Objects.hash(servers);
+    }
+
+    @Override
+    public String toString() {
+        return "TradeGroup{" +
+                "servers=" + Arrays.toString(servers.toArray()) +
+                '}';
     }
 }

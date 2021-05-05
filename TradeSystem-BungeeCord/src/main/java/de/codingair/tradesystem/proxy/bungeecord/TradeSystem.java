@@ -17,6 +17,7 @@ import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.config.Configuration;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,8 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
 
         printConsoleInfo("Initializing TradeSystem v" + getDescription().getVersion(), () -> {
             TradeProxy.setPlugin(this);
+            this.fileManager.loadFile("Config", "/", "proxy/");
+
             this.bungeeHandler.onEnable();
             registerListeners();
             registerCommands();
@@ -66,8 +69,15 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
     public void loadGroups() {
         this.groups.clear();
 
-        this.fileManager.loadFile("Config", "/", "proxy/");
         ConfigFile config = this.fileManager.getFile("Config");
+        try {
+            //reload data
+            config.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
+
         Configuration c = config.getConfig();
 
         List<?> list = c.getList("TradeSystem.Trade_Groups");

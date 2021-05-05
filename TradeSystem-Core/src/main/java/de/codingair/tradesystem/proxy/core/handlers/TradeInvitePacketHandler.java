@@ -3,10 +3,10 @@ package de.codingair.tradesystem.proxy.core.handlers;
 import de.codingair.packetmanagement.handlers.ResponsiblePacketHandler;
 import de.codingair.packetmanagement.utils.Direction;
 import de.codingair.packetmanagement.utils.Proxy;
-import de.codingair.tradesystem.proxy.packets.TradeInvitePacket;
 import de.codingair.tradesystem.proxy.core.utils.Server;
 import de.codingair.tradesystem.proxy.core.utils.TradeGroup;
 import de.codingair.tradesystem.proxy.core.utils.TradeProxy;
+import de.codingair.tradesystem.proxy.packets.TradeInvitePacket;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -28,11 +28,19 @@ public class TradeInvitePacketHandler implements ResponsiblePacketHandler<TradeI
             TradeGroup receiveGroup = TradeProxy.getPlugin().getGroup(s);
 
             if (!Objects.equals(inviteGroup, receiveGroup)) {
-                return CompletableFuture.completedFuture(new TradeInvitePacket.ResultPacket(TradeInvitePacket.Result.OTHER_GROUP));
+                return CompletableFuture.completedFuture(new TradeInvitePacket.ResultPacket(TradeInvitePacket.Result.OTHER_GROUP, s.getName()));
             }
 
             //forward
-            return TradeProxy.getDataHandler().send(packet, s, Direction.DOWN);
+            CompletableFuture<TradeInvitePacket.ResultPacket> future = new CompletableFuture<>();
+            TradeProxy.getDataHandler().send(packet, s, Direction.DOWN).whenComplete((suc, t) -> {
+                if (t != null) {
+                    future.completeExceptionally(t);
+                } else {
+                    future.complete(new TradeInvitePacket.ResultPacket(suc.getResult(), s.getName()));
+                }
+            });
+            return future;
         }
     }
 }

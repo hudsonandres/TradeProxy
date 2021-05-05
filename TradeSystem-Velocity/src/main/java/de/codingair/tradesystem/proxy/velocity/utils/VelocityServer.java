@@ -61,7 +61,7 @@ public class VelocityServer implements Server<ChannelIdentifier> {
     @Override
     public String toString() {
         return "VelocityServer{" +
-                "server=" + server +
+                "server=" + server.getServerInfo().getName() +
                 '}';
     }
 }
