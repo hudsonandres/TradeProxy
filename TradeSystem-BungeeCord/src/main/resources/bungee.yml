@@ -1,5 +1,5 @@
-name: TradeSystem
+name: TradeProxy
 author: CodingAir
 version: "${project.version}"
-description: TradeSystem
+description: "Connects your entire network for trading"
 main: de.codingair.tradesystem.proxy.bungeecord.TradeSystem

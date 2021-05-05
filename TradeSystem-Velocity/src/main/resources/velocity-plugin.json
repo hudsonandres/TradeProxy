@@ -1,6 +1,6 @@
 {
-  "id": "tradesystem",
-  "name": "TradeSystem",
+  "id": "tradeproxy",
+  "name": "TradeProxy",
   "version": "${project.version}",
   "authors": [
     "CodingAir"
