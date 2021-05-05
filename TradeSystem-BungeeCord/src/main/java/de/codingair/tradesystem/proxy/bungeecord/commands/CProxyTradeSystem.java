@@ -46,12 +46,12 @@ public class CProxyTradeSystem extends Command implements TabExecutor {
             }
 
             if (args[0].equalsIgnoreCase("help")) {
-                sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §7/pts §ereload§7: Reloads all trade groups and synchronizes them with all connected servers"));
+                sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §7/tsp §ereload§7: Reloads all trade groups and synchronizes them with all connected servers"));
                 return;
             }
         }
 
-        sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §7Unknown command. Try §e/pts help"));
+        sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §7Unknown command. Try §e/tsp help"));
     }
 
     @Override

@@ -30,69 +30,25 @@
         </repository>
     </repositories>
 
-    <build>
-        <finalName>TradeSystem-Proxy_v${project.version}</finalName>
-
-        <resources>
-            <resource>
-                <directory>${basedir}/src/main/resources</directory>
-                <targetPath>.</targetPath>
-                <filtering>true</filtering>
-                <includes>
-                    <include>*</include>
-                    <include>*/**</include>
-                </includes>
-            </resource>
-        </resources>
-
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-shade-plugin</artifactId>
-                <version>3.2.3</version>
-
-                <configuration>
-                    <dependencyReducedPomLocation>${project.build.directory}/dependency-reduced-pom.xml</dependencyReducedPomLocation>
-                    <relocations>
-                        <relocation>
-                            <pattern>de.codingair.codingapi</pattern>
-                            <shadedPattern>tradesystem.codingapi</shadedPattern>
-                        </relocation>
-                        <relocation>
-                            <pattern>de.codingair.packetmanagement</pattern>
-                            <shadedPattern>tradesystem.packetmanagement</shadedPattern>
-                        </relocation>
-                    </relocations>
-                </configuration>
-
-                <executions>
-                    <execution>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>shade</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-        </plugins>
-    </build>
-
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>${project.groupId}</groupId>
-                <artifactId>TradeSystem-Packets</artifactId>
-                <version>${project.version}</version>
-            </dependency>
             <dependency>
                 <groupId>com.github.CodingAir</groupId>
                 <artifactId>CodingAPI</artifactId>
                 <version>1.15</version>
+                <scope>provided</scope>
             </dependency>
             <dependency>
                 <groupId>com.github.CodingAir</groupId>
                 <artifactId>PacketManagement</artifactId>
                 <version>1.11</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>TradeSystem-Packets</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
             </dependency>
         </dependencies>
     </dependencyManagement>

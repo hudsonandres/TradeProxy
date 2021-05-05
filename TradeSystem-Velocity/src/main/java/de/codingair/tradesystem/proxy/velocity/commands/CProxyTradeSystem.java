@@ -45,12 +45,12 @@ public class CProxyTradeSystem implements SimpleCommand {
             }
 
             if (args[0].equalsIgnoreCase("help")) {
-                source.sendMessage(Component.text("§cTrade §8» §7/pts §ereload§7: Reloads all trade groups and synchronizes them with all connected servers"));
+                source.sendMessage(Component.text("§cTrade §8» §7/tsp §ereload§7: Reloads all trade groups and synchronizes them with all connected servers"));
                 return;
             }
         }
 
-        source.sendMessage(Component.text("§cTrade §8» §7Unknown command. Try §e/pts help"));
+        source.sendMessage(Component.text("§cTrade §8» §7Unknown command. Try §e/tsp help"));
     }
 
     @Override
