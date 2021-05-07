@@ -57,7 +57,7 @@ public class CProxyTradeSystem extends Command implements TabExecutor {
     @Override
     public Iterable<String> onTabComplete(CommandSender commandSender, String[] strings) {
         if (commandSender.hasPermission("tradesystem.modify"))
-            return new ArrayList<>() {{
+            return new ArrayList<String>() {{
                 add("reload");
                 add("help");
             }};
