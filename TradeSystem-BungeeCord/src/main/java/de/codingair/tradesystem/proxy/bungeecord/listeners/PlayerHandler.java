@@ -27,6 +27,9 @@ public class PlayerHandler extends PlayerListener implements Listener {
 
     @EventHandler
     public void onJoin(PlayerDisconnectEvent e) {
+        //player was kicked whilst connecting
+        if (e.getPlayer().getServer() == null) return;
+
         super.onQuit(new BungeePlayer(e.getPlayer()), new BungeeServer(e.getPlayer().getServer().getInfo()));
     }
 
