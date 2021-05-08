@@ -16,9 +16,8 @@ public class VelocityHandler extends ProxyDataHandler<ChannelIdentifier> {
     public VelocityHandler(TradeSystem plugin) {
         super(plugin);
 
-        String namespace = plugin.getName().toLowerCase();
-        identifierProxy = MinecraftChannelIdentifier.create(namespace, "proxy");
-        identifierBackend = MinecraftChannelIdentifier.create(namespace, "backend");
+        identifierProxy = MinecraftChannelIdentifier.create("tradesystem", "proxy");
+        identifierBackend = MinecraftChannelIdentifier.create("tradesystem", "backend");
     }
 
     @Override
