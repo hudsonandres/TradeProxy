@@ -36,6 +36,8 @@ public class BungeeServer implements Server<String> {
 
     @Override
     public void sendData(String channel, byte[] data) {
+        if (getOnlineCount() == 0) return;
+
         try {
             this.server.sendData(channel, data);
         } catch (IllegalStateException ex) {

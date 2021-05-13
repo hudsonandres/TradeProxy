@@ -12,7 +12,9 @@ import net.md_5.bungee.event.EventHandler;
 public class PlayerHandler extends PlayerListener implements Listener {
 
     @EventHandler
-    public void onJoin(ServerSwitchEvent e) {
+    public void onConnect(ServerSwitchEvent e) {
+        //will always be fired
+
         if (e.getFrom() != null) {
             super.onSwitch(new BungeePlayer(e.getPlayer()), new BungeeServer(e.getFrom()), new BungeeServer(e.getPlayer().getServer().getInfo()));
         } else {
@@ -21,12 +23,7 @@ public class PlayerHandler extends PlayerListener implements Listener {
     }
 
     @EventHandler
-    public void onJoin(ServerConnectedEvent e) {
-        super.onJoin(new BungeePlayer(e.getPlayer()), new BungeeServer(e.getServer().getInfo()));
-    }
-
-    @EventHandler
-    public void onJoin(PlayerDisconnectEvent e) {
+    public void onQuit(PlayerDisconnectEvent e) {
         //player was kicked whilst connecting
         if (e.getPlayer().getServer() == null) return;
 

@@ -37,6 +37,8 @@ public class VelocityServer implements Server<ChannelIdentifier> {
 
     @Override
     public void sendData(ChannelIdentifier channel, byte[] data) {
+        if (getOnlineCount() == 0) return;
+
         try {
             this.server.sendPluginMessage(channel, data);
         } catch (IllegalStateException ex) {

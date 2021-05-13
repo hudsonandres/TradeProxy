@@ -13,6 +13,6 @@ public class SynchronizePlayersPacketHandler implements PacketHandler<Synchroniz
     @Override
     public void process(@NotNull SynchronizePlayersPacket packet, @NotNull Proxy proxy, @Nullable Object connection, @NotNull Direction direction) {
         assert connection != null;
-        PlayerListener.checkSynchronisation((Server<?>) connection);
+        PlayerListener.checkSynchronisation(null, null, (Server<?>) connection);
     }
 }
