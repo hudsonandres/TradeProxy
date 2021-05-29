@@ -21,10 +21,10 @@ public abstract class ProxyDataHandler<C> extends DataHandler<Server<C>> {
         registerHandler(InviteResponsePacket.class, new InviteResponsePacketHandler());
         registerHandler(TradeItemUpdatePacket.class, new TradeItemUpdatePacketHandler());
         registerHandler(TradeStateUpdatePacket.class, new TradeStateUpdatePacketHandler());
-        registerHandler(TradeMoneyUpdatePacket.class, new TradeMoneyUpdatePacketHandler());
         registerHandler(PlayerInventoryPacket.class, new PlayerInventoryPacketHandler());
-        registerHandler(TradeCheckEconomyPacket.class, new TradeCheckEconomyPacketHandler());
+        registerHandler(TradeCheckFinishPacket.class, new TradeCheckFinishPacketHandler());
         registerHandler(SynchronizePlayersPacket.class, new SynchronizePlayersPacketHandler());
+        registerHandler(TradeIconUpdatePacket.class, new TradeIconUpdatePacketHandler());
     }
 
     @Override
