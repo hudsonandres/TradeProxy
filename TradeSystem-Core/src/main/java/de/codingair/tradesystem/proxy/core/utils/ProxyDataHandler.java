@@ -1,12 +1,12 @@
 package de.codingair.tradesystem.proxy.core.utils;
 
-import de.codingair.packetmanagement.DataHandler;
 import de.codingair.packetmanagement.utils.Direction;
 import de.codingair.packetmanagement.utils.Proxy;
+import de.codingair.packetmanagement.variants.bytestream.StreamDataHandler;
 import de.codingair.tradesystem.proxy.core.handlers.*;
 import de.codingair.tradesystem.proxy.packets.*;
 
-public abstract class ProxyDataHandler<C> extends DataHandler<Server<C>> {
+public abstract class ProxyDataHandler<C> extends StreamDataHandler<Server<C>> {
     public ProxyDataHandler(Proxy proxy) {
         super("tradesystem", proxy);
     }

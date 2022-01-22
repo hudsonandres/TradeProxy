@@ -1,6 +1,6 @@
 package de.codingair.tradesystem.proxy.core.utils;
 
-import de.codingair.packetmanagement.DataHandler;
+import de.codingair.packetmanagement.variants.bytestream.StreamDataHandler;
 
 public class TradeProxy {
     private static TradePlugin plugin;
@@ -13,7 +13,7 @@ public class TradeProxy {
         return plugin;
     }
 
-    public static <D extends DataHandler<Server<?>>> D getDataHandler() {
+    public static <D extends StreamDataHandler<Server<?>>> D getDataHandler() {
         return getPlugin().getDataHandler();
     }
 }

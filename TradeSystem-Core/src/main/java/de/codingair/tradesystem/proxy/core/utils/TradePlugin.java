@@ -2,6 +2,7 @@ package de.codingair.tradesystem.proxy.core.utils;
 
 import de.codingair.codingapi.tools.time.Timer;
 import de.codingair.packetmanagement.DataHandler;
+import de.codingair.packetmanagement.variants.bytestream.StreamDataHandler;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.stream.Stream;
@@ -9,7 +10,7 @@ import java.util.stream.Stream;
 public interface TradePlugin {
     Server<?> getServerByPlayer(String player);
 
-    <D extends DataHandler<Server<?>>> D getDataHandler();
+    <D extends StreamDataHandler<Server<?>>> D getDataHandler();
 
     void loadGroups();
 
