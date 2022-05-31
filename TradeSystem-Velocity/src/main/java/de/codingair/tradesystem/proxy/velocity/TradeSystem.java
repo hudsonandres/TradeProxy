@@ -57,7 +57,7 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
 
     @Subscribe
     public void onEnable(ProxyInitializeEvent e) {
-        printConsoleInfo("Initializing TradeSystem v" + getVersion(), () -> {
+        printConsoleInfo("Initializing TradeProxy v" + getVersion(), () -> {
             TradeProxy.setPlugin(this);
             this.handler.onEnable();
             registerListeners();
@@ -70,7 +70,7 @@ public class TradeSystem extends VelocityPlugin implements TradePlugin {
 
     @Subscribe
     public void onDisable(ProxyShutdownEvent e) {
-        printConsoleInfo("Disabling TradeSystem v" + getVersion(), this.handler::onDisable);
+        printConsoleInfo("Disabling TradeProxy v" + getVersion(), this.handler::onDisable);
     }
 
     private void registerListeners() {

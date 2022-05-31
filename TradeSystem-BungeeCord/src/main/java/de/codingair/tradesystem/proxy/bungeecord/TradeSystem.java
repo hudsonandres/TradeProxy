@@ -42,7 +42,7 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
     public void onEnable() {
         instance = this;
 
-        printConsoleInfo("Initializing TradeSystem v" + getDescription().getVersion(), () -> {
+        printConsoleInfo("Initializing TradeProxy v" + getDescription().getVersion(), () -> {
             TradeProxy.setPlugin(this);
             this.fileManager.loadFile("Config", "/", "proxy/");
 
@@ -55,7 +55,7 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
 
     @Override
     public void onDisable() {
-        printConsoleInfo("Disabling TradeSystem v" + getDescription().getVersion(), this.bungeeHandler::onDisable);
+        printConsoleInfo("Disabling TradeProxy v" + getDescription().getVersion(), this.bungeeHandler::onDisable);
     }
 
     private void registerListeners() {
