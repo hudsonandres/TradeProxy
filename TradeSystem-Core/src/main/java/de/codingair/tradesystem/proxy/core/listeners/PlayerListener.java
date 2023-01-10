@@ -7,12 +7,25 @@ import de.codingair.tradesystem.proxy.core.utils.TradeGroup;
 import de.codingair.tradesystem.proxy.core.utils.TradeProxy;
 import de.codingair.tradesystem.proxy.packets.PlayerJoinPacket;
 import de.codingair.tradesystem.proxy.packets.PlayerQuitPacket;
+import de.codingair.tradesystem.proxy.packets.PlayerStatePacket;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 public class PlayerListener {
+    private static final Set<String> offlinePlayers = new HashSet<>();
+
+    public static void setState(@NotNull String player, boolean online) {
+        if (online) offlinePlayers.remove(player.toLowerCase());
+        else offlinePlayers.add(player.toLowerCase());
+    }
+
+    public static boolean isOnline(@NotNull String player) {
+        return !offlinePlayers.contains(player.toLowerCase());
+    }
 
     /**
      * @param to Target server
@@ -36,7 +49,12 @@ public class PlayerListener {
         } else return false;
     }
 
-    protected void onJoin(Player player, Server<?> to) {
+    protected void onConnected(@NotNull Player player, @NotNull Server<?> connected) {
+        System.out.println("Forward PlayerStatePacket to " + connected.getName() + " (" + isOnline(player.getName()) + ")");
+        TradeProxy.getDataHandler().send(new PlayerStatePacket(player.getName(), isOnline(player.getName())), connected, Direction.DOWN);
+    }
+
+    protected void onJoin(@NotNull Player player, @NotNull Server<?> to) {
         boolean syncing = checkSynchronisation(player, null, to);
         TradeGroup group = TradeProxy.getPlugin().getGroup(to);
 
@@ -47,7 +65,7 @@ public class PlayerListener {
         }
     }
 
-    protected void onSwitch(Player player, Server<?> from, Server<?> to) {
+    protected void onSwitch(@NotNull Player player, @NotNull Server<?> from, @NotNull Server<?> to) {
         boolean syncing = checkSynchronisation(player, from, to);
         TradeGroup groupFrom = TradeProxy.getPlugin().getGroup(from);
         TradeGroup groupTo = TradeProxy.getPlugin().getGroup(to);
@@ -67,7 +85,7 @@ public class PlayerListener {
         }
     }
 
-    public void onQuit(Player player, Server<?> from) {
+    public void onQuit(@NotNull Player player, @NotNull Server<?> from) {
         TradeGroup group = TradeProxy.getPlugin().getGroup(from);
 
         PlayerQuitPacket packet = new PlayerQuitPacket(player.getName());

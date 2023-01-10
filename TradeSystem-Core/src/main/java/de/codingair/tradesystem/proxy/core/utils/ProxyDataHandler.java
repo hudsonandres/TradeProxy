@@ -25,6 +25,7 @@ public abstract class ProxyDataHandler<C> extends StreamDataHandler<Server<C>> {
         registerHandler(TradeCheckFinishPacket.class, new TradeCheckFinishPacketHandler());
         registerHandler(SynchronizePlayersPacket.class, new SynchronizePlayersPacketHandler());
         registerHandler(TradeIconUpdatePacket.class, new TradeIconUpdatePacketHandler());
+        registerHandler(PlayerStatePacket.class, new PlayerStatePacketHandler());
     }
 
     @Override
