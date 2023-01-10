@@ -50,7 +50,6 @@ public class PlayerListener {
     }
 
     protected void onConnected(@NotNull Player player, @NotNull Server<?> connected) {
-        System.out.println("Forward PlayerStatePacket to " + connected.getName() + " (" + isOnline(player.getName()) + ")");
         TradeProxy.getDataHandler().send(new PlayerStatePacket(player.getName(), isOnline(player.getName())), connected, Direction.DOWN);
     }
 

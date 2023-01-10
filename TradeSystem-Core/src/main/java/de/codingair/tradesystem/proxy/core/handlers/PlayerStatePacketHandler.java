@@ -11,7 +11,6 @@ import org.jetbrains.annotations.Nullable;
 public class PlayerStatePacketHandler implements PacketHandler<PlayerStatePacket> {
     @Override
     public void process(@NotNull PlayerStatePacket packet, @NotNull Proxy proxy, @Nullable Object o, @NotNull Direction direction) {
-        System.out.println("got PlayerStatePacket: " + packet.getPlayer() + " -> " + packet.isOnline());
         PlayerListener.setState(packet.getPlayer(), packet.isOnline());
     }
 }
