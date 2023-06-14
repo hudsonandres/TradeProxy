@@ -1,6 +1,5 @@
 package de.codingair.tradesystem.proxy.bungeecord.commands;
 
-import de.codingair.codingapi.tools.time.Timer;
 import de.codingair.packetmanagement.utils.Direction;
 import de.codingair.tradesystem.proxy.core.utils.Server;
 import de.codingair.tradesystem.proxy.core.utils.TradeProxy;
@@ -22,8 +21,7 @@ public class CProxyTradeSystem extends Command implements TabExecutor {
     public void execute(CommandSender sender, String[] args) {
         if (args.length == 1) {
             if (args[0].equalsIgnoreCase("reload")) {
-                Timer timer = new Timer();
-                timer.start();
+                long start = System.currentTimeMillis();
 
                 sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §c1/3 §7Reloading groups..."));
                 TradeProxy.getPlugin().loadGroups();
@@ -41,7 +39,7 @@ public class CProxyTradeSystem extends Command implements TabExecutor {
                     }
                 }));
 
-                sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §a3/3 §7Done §8(" + timer.result() + ")"));
+                sender.sendMessage(TextComponent.fromLegacyText("§cTrade §8» §a3/3 §7Done §8(" + (System.currentTimeMillis() - start) + "ms)"));
                 return;
             }
 

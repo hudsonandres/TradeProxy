@@ -1,7 +1,5 @@
 package de.codingair.tradesystem.proxy.core.utils;
 
-import de.codingair.codingapi.tools.time.Timer;
-import de.codingair.packetmanagement.DataHandler;
 import de.codingair.packetmanagement.variants.bytestream.StreamDataHandler;
 import org.jetbrains.annotations.NotNull;
 
@@ -30,15 +28,14 @@ public interface TradePlugin {
     }
 
     default void printConsoleInfo(String info, Runnable runnable) {
-        Timer timer = new Timer();
-        timer.start();
+        long start = System.currentTimeMillis();
 
         log(" ");
         log(info);
 
         runnable.run();
 
-        log("> Finished (took " + timer.result() + ")");
+        log("> Finished (" + (System.currentTimeMillis() - start) + "ms)");
         log(" ");
     }
 }

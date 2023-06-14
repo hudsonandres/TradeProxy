@@ -2,7 +2,6 @@ package de.codingair.tradesystem.proxy.velocity.commands;
 
 import com.velocitypowered.api.command.CommandSource;
 import com.velocitypowered.api.command.SimpleCommand;
-import de.codingair.codingapi.tools.time.Timer;
 import de.codingair.packetmanagement.utils.Direction;
 import de.codingair.tradesystem.proxy.core.utils.Server;
 import de.codingair.tradesystem.proxy.core.utils.TradeProxy;
@@ -21,8 +20,7 @@ public class CProxyTradeSystem implements SimpleCommand {
 
         if (args.length == 1) {
             if (args[0].equalsIgnoreCase("reload")) {
-                Timer timer = new Timer();
-                timer.start();
+                long start = System.currentTimeMillis();
 
                 source.sendMessage(Component.text("§cTrade §8» §c1/3 §7Reloading groups..."));
                 TradeProxy.getPlugin().loadGroups();
@@ -40,7 +38,7 @@ public class CProxyTradeSystem implements SimpleCommand {
                     }
                 }));
 
-                source.sendMessage(Component.text("§cTrade §8» §a3/3 §7Done §8(" + timer.result() + ")"));
+                source.sendMessage(Component.text("§cTrade §8» §a3/3 §7Done §8(" + (System.currentTimeMillis() - start) + "ms)"));
                 return;
             }
 
