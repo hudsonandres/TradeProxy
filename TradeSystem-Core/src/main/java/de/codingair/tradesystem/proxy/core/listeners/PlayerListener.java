@@ -40,7 +40,7 @@ public class PlayerListener {
                 server.getOnlinePlayers().forEach(p -> {
                     if (server.equals(from) && p.equals(player)) return;
 
-                    PlayerJoinPacket packet = new PlayerJoinPacket(p.getName());
+                    PlayerJoinPacket packet = new PlayerJoinPacket(p.getName(), p.getUniqueId());
                     TradeProxy.getDataHandler().send(packet, to, Direction.DOWN);
                 });
             }
@@ -57,7 +57,7 @@ public class PlayerListener {
         boolean syncing = checkSynchronisation(player, null, to);
         TradeGroup group = TradeProxy.getPlugin().getGroup(to);
 
-        PlayerJoinPacket packet = new PlayerJoinPacket(player.getName());
+        PlayerJoinPacket packet = new PlayerJoinPacket(player.getName(), player.getUniqueId());
         for (Server<?> server : group.getServers()) {
             if (syncing && server.equals(to)) continue;
             TradeProxy.getDataHandler().send(packet, server, Direction.DOWN);
@@ -76,7 +76,7 @@ public class PlayerListener {
                 TradeProxy.getDataHandler().send(quitPacket, server, Direction.DOWN);
             }
 
-            PlayerJoinPacket joinPacket = new PlayerJoinPacket(player.getName());
+            PlayerJoinPacket joinPacket = new PlayerJoinPacket(player.getName(), player.getUniqueId());
             for (Server<?> server : groupTo.getServers()) {
                 if (syncing && server.equals(to)) continue;
                 TradeProxy.getDataHandler().send(joinPacket, server, Direction.DOWN);

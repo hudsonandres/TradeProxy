@@ -21,14 +21,14 @@ public class TradeInvitePacketHandler implements ResponsiblePacketHandler<TradeI
 
         if (s == null) {
             //not online?
-            return CompletableFuture.completedFuture(new TradeInvitePacket.ResultPacket(TradeInvitePacket.Result.NOT_ONLINE));
+            return CompletableFuture.completedFuture(new TradeInvitePacket.ResultPacket(TradeInvitePacket.Result.NOT_ONLINE, null));
         } else {
             //check groups
             TradeGroup inviteGroup = TradeProxy.getPlugin().getGroup(packet.getInviter());
             TradeGroup receiveGroup = TradeProxy.getPlugin().getGroup(s);
 
             if (!Objects.equals(inviteGroup, receiveGroup)) {
-                return CompletableFuture.completedFuture(new TradeInvitePacket.ResultPacket(TradeInvitePacket.Result.OTHER_GROUP, s.getName()));
+                return CompletableFuture.completedFuture(new TradeInvitePacket.ResultPacket(TradeInvitePacket.Result.OTHER_GROUP, null, s.getName()));
             }
 
             //forward
@@ -37,7 +37,7 @@ public class TradeInvitePacketHandler implements ResponsiblePacketHandler<TradeI
                 if (t != null) {
                     future.completeExceptionally(t);
                 } else {
-                    future.complete(new TradeInvitePacket.ResultPacket(suc.getResult(), s.getName()));
+                    future.complete(new TradeInvitePacket.ResultPacket(suc.getResult(), suc.getRecipientId(), s.getName()));
                 }
             });
             return future;

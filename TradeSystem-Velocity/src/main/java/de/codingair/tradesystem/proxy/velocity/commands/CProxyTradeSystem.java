@@ -32,7 +32,7 @@ public class CProxyTradeSystem implements SimpleCommand {
 
                 source.sendMessage(Component.text("§cTrade §8» §c2/3 §7Synchronizing with servers..."));
                 TradeProxy.getPlugin().getGroups().forEach(g -> g.getAllPlayers().forEach(p -> {
-                    PlayerJoinPacket joinPacket = new PlayerJoinPacket(p.getName());
+                    PlayerJoinPacket joinPacket = new PlayerJoinPacket(p.getName(), p.getUniqueId());
                     for (Server<?> s : g.getServers()) {
                         TradeProxy.getDataHandler().send(joinPacket, s, Direction.DOWN);
                     }
