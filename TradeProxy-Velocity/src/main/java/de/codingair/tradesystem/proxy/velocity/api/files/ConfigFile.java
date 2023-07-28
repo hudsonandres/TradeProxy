@@ -9,13 +9,6 @@ import org.yaml.snakeyaml.DumperOptions;
 import java.io.*;
 import java.net.URL;
 
-/**
- * Removing of this disclaimer is forbidden.
- *
- * @author codingair
- * @verions: 1.0.0
- **/
-
 public class ConfigFile {
     private final String name;
     private final String path;

@@ -10,10 +10,10 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>TradeSystem-Bundle</module>
-        <module>TradeSystem-Core</module>
-        <module>TradeSystem-Velocity</module>
-        <module>TradeSystem-BungeeCord</module>
+        <module>TradeProxy-Bundle</module>
+        <module>TradeProxy-Core</module>
+        <module>TradeProxy-Velocity</module>
+        <module>TradeProxy-BungeeCord</module>
     </modules>
 
     <properties>
