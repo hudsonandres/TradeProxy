@@ -154,4 +154,9 @@ public class TradeSystem extends Plugin implements TradePlugin, Proxy {
     public Stream<Server<?>> getAllServers() {
         return getProxy().getServers().values().stream().map(BungeeServer::new);
     }
+
+    @NotNull
+    public String getVersion() {
+        return this.getDescription().getVersion();
+    }
 }

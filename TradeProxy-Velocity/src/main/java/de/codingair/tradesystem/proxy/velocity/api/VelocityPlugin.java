@@ -36,7 +36,8 @@ public abstract class VelocityPlugin implements Proxy {
         return name;
     }
 
-    public @NotNull String getVersion() {
+    @NotNull
+    public String getVersion() {
         return this.version;
     }
 }

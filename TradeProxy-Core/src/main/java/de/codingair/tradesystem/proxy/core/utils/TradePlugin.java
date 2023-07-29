@@ -23,6 +23,8 @@ public interface TradePlugin {
 
     Stream<Server<?>> getAllServers();
 
+    @NotNull String getVersion();
+
     default void log(String message) {
         System.out.println(message);
     }

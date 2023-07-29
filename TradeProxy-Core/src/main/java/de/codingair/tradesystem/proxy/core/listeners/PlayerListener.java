@@ -8,6 +8,7 @@ import de.codingair.tradesystem.proxy.core.utils.TradeProxy;
 import de.codingair.tradesystem.proxy.packets.PlayerJoinPacket;
 import de.codingair.tradesystem.proxy.packets.PlayerQuitPacket;
 import de.codingair.tradesystem.proxy.packets.PlayerStatePacket;
+import de.codingair.tradesystem.proxy.packets.VersionPacket;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,6 +46,7 @@ public class PlayerListener {
                 });
             }
 
+            TradeProxy.getDataHandler().send(new VersionPacket(TradeProxy.getPlugin().getVersion()), to, Direction.DOWN);
             return true;
         } else return false;
     }
