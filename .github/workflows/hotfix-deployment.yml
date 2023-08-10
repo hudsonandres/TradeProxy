@@ -28,7 +28,7 @@ jobs:
         milestone=37
         
         upload() {
-            file=$(find "./TradeSystem-Bundle/target" -type f -name "TradeProxy_v*.jar" | head -n 1)
+            file=$(find "./TradeProxy-Bundle/target" -type f -name "TradeProxy_v*.jar" | head -n 1)
             name=${file##*/}
             name=${name[@]//.jar/}
             info=${name##*_}
@@ -45,7 +45,7 @@ jobs:
             
             NOW="$(LC_ALL=en_GB.utf8 date --universal)"
             echo "Sending '$file' to 'DevBuilds' channel, this may take a while..." 
-            curl -i -H 'Expect: application/json' -F file=@"$file" -F "payload_json={ \"wait\": true, \"avatar_url\":\"https://i.imgur.com/x3pSH55.png\", \"content\": \"$rank\n__**$info$version**__   [$NOW]\n\n**Changelog:**\n<https://github.com/CodingAir/TradeSystem/milestone/$milestone?closed=1>\", \"username\": \"TradeProxy CI\" }" $1
+            curl -i -H 'Expect: application/json' -F file=@"$file" -F "payload_json={ \"wait\": true, \"avatar_url\":\"https://i.imgur.com/x3pSH55.png\", \"content\": \"$rank\n__**$info$version**__   [$NOW]\n\n**Changelog:**\n<https://github.com/erikzimmermann/TradeSystem/milestone/$milestone?closed=1>\", \"username\": \"TradeProxy CI\" }" $1
         }
         
         upload ${{ secrets.DISCORD_WEBHOOK }}
