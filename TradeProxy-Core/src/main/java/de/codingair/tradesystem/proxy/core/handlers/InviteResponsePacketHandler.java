@@ -25,20 +25,28 @@ public class InviteResponsePacketHandler implements ResponsiblePacketHandler<Inv
         String player = packet.getInviter();
         Server<?> s = TradeProxy.getPlugin().getServerByPlayer(player);
 
+        // apply server name for spigot use
+        Server<?> respondingServer = TradeProxy.getPlugin().getServerByPlayer(packet.getResponding());
+        packet.setRespondingServer(respondingServer.getName());
+
         if (s == null) {
             //not online?
-            return CompletableFuture.completedFuture(new InviteResponsePacket.ResultPacket(InviteResponsePacket.Result.NOT_ONLINE));
+            return CompletableFuture.completedFuture(new InviteResponsePacket.ResultPacket(InviteResponsePacket.Result.NOT_ONLINE, null));
         } else {
             //check groups
             TradeGroup inviteGroup = TradeProxy.getPlugin().getGroup(packet.getInviter());
             TradeGroup receiveGroup = TradeProxy.getPlugin().getGroup(s);
 
             if (!Objects.equals(inviteGroup, receiveGroup)) {
-                return CompletableFuture.completedFuture(new InviteResponsePacket.ResultPacket(InviteResponsePacket.Result.OTHER_GROUP));
+                return CompletableFuture.completedFuture(new InviteResponsePacket.ResultPacket(InviteResponsePacket.Result.OTHER_GROUP, null));
             }
 
             //forward
-            return TradeProxy.getDataHandler().send(packet, s, Direction.DOWN);
+            return TradeProxy.getDataHandler().send(packet, s, Direction.DOWN).thenApply(resultPacket -> {
+                // apply server name for spigot use
+                resultPacket.setServer(s.getName());
+                return resultPacket;
+            });
         }
     }
 }
