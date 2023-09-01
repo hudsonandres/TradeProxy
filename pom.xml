@@ -6,7 +6,7 @@
 
     <groupId>de.codingair</groupId>
     <artifactId>TradeProxy</artifactId>
-    <version>2.4.0_Hotfix-1</version>
+    <version>2.5.0</version>
     <packaging>pom</packaging>
 
     <modules>
@@ -18,7 +18,7 @@
     </modules>
 
     <properties>
-        <tradesystem.version>2.4.0_Hotfix-4</tradesystem.version>
+        <tradesystem.version>2.5.0</tradesystem.version>
         <maven.compiler.target>1.8</maven.compiler.target>
         <maven.compiler.source>1.8</maven.compiler.source>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
