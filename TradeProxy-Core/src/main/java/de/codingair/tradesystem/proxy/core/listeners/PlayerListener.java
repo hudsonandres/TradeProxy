@@ -15,17 +15,18 @@ import org.jetbrains.annotations.Nullable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 
 public class PlayerListener {
-    private static final Set<String> offlinePlayers = new HashSet<>();
+    private static final Set<UUID> offlinePlayers = new HashSet<>();
 
-    public static void setState(@NotNull String player, boolean online) {
-        if (online) offlinePlayers.remove(player.toLowerCase());
-        else offlinePlayers.add(player.toLowerCase());
+    public static void setState(@NotNull UUID player, boolean online) {
+        if (online) offlinePlayers.remove(player);
+        else offlinePlayers.add(player);
     }
 
-    public static boolean isOnline(@NotNull String player) {
-        return !offlinePlayers.contains(player.toLowerCase());
+    public static boolean isOnline(@NotNull UUID player) {
+        return !offlinePlayers.contains(player);
     }
 
     /**
@@ -52,7 +53,7 @@ public class PlayerListener {
     }
 
     protected void onConnected(@NotNull Player player, @NotNull Server<?> connected) {
-        TradeProxy.getDataHandler().send(new PlayerStatePacket(player.getName(), isOnline(player.getName())), connected, Direction.DOWN);
+        TradeProxy.getDataHandler().send(new PlayerStatePacket(player.getUniqueId(), player.getName(), isOnline(player.getUniqueId())), connected, Direction.DOWN);
     }
 
     protected void onJoin(@NotNull Player player, @NotNull Server<?> to) {
