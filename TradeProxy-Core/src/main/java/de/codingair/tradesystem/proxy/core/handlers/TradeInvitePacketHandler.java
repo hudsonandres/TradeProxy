@@ -41,9 +41,8 @@ public class TradeInvitePacketHandler implements ResponsiblePacketHandler<TradeI
                 if (t != null) {
                     future.completeExceptionally(t);
                 } else {
-                    System.out.println("got result: " + suc.getResult() + " (@" + s.getName() + ")");
                     try {
-                        future.complete(new TradeInvitePacket.ResultPacket(suc.getResult(), suc.getRecipientId(), suc.getWorld()).setServer(s.getName()));
+                        future.complete(new TradeInvitePacket.ResultPacket(suc.getResult(), suc.getRecipientIdOpt().orElse(null), suc.getWorldOpt().orElse(null)).setServer(s.getName()));
                     } catch (Throwable th) {
                         th.printStackTrace();
                     }
