@@ -5,6 +5,7 @@ import de.codingair.tradesystem.proxy.bungeecord.TradeSystem;
 import de.codingair.tradesystem.proxy.core.utils.ProxyDataHandler;
 import net.md_5.bungee.api.ProxyServer;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
+import net.md_5.bungee.api.connection.Server;
 import net.md_5.bungee.api.event.PluginMessageEvent;
 import net.md_5.bungee.api.plugin.Listener;
 import net.md_5.bungee.event.EventHandler;
@@ -39,7 +40,9 @@ public class BungeeHandler extends ProxyDataHandler<String> implements Listener 
     @EventHandler
     public void onPluginMessage(PluginMessageEvent e) {
         if (e.getTag().equals(getChannelProxy())) {
-            receive(e.getData(), new BungeeServer(((ProxiedPlayer) e.getReceiver()).getServer().getInfo()), Direction.DOWN);
+            // only allow packets coming from a server
+            if (e.getSender() instanceof Server)
+                receive(e.getData(), new BungeeServer(((ProxiedPlayer) e.getReceiver()).getServer().getInfo()), Direction.DOWN);
 
             //cancel here to avoid sending these packets to clients
             e.setCancelled(true);
